@@ -7,12 +7,12 @@
     <!-- =========================================================
          구글 검색 결과 아이콘(Favicon) & 홈 화면 아이콘 공식 설정
          ========================================================= -->
-    <link rel="icon" type="image/png" sizes="512x512" href="https://gyet.site/icon.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="https://gyet.site/icon.png" />
-    <link rel="icon" type="image/png" sizes="48x48" href="https://gyet.site/icon.png" />
-    <link rel="shortcut icon" href="https://gyet.site/icon.png" />
-    <link rel="apple-touch-icon" href="https://gyet.site/icon.png" />
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" sizes="512x512" href="icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="launchericon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="launchericon-48x48.png" />
+    <link rel="shortcut icon" href="icon.png" />
+    <link rel="apple-touch-icon" href="launchericon-192x192.png" />
+    <link rel="manifest" href="manifest.json" />
 
     <!-- =========================================================
          SEO & 검색엔진 최적화 메타태그 (구글·네이버 검색 노출용)
@@ -50,15 +50,13 @@
     }
     </script>
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Leaflet CSS & JS (100% Free OpenStreetMap) -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <!-- Pretendard / Noto Sans KR Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 오프라인 1원칙: 모든 자산은 자체 번들. 외부 CDN 요청 0개. -->
+    <link rel="stylesheet" href="assets/app.css" />
+    <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
+    <script src="assets/vendor/leaflet/leaflet.js"></script>
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+    <script src="assets/vendor/qrcode/qrcode.js"></script>
+    <script src="assets/vendor/qrcode/qrcode_UTF8.js"></script>
 
     <style>
         * {
@@ -67,7 +65,7 @@
             overflow-wrap: break-word;
         }
         body {
-            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
             background-color: #ffffff;
             color: #111111;
             margin: 0;
@@ -175,11 +173,11 @@
                             <!-- 오프라인 준비 완료 상태 표시 배지 -->
                             <span id="offlineStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-extrabold bg-gray-100 text-black border border-black rounded-full whitespace-nowrap">
                                 <span id="offlineStatusDot" class="w-2 h-2 rounded-full bg-black"></span>
-                                <span id="offlineStatusText">오프라인 준비 완료 (로컬 저장됨)</span>
+                                <span id="offlineStatusText">전국 데이터 불러오는 중</span>
                             </span>
                         </div>
                         <p class="text-xs sm:text-sm text-gray-600 mt-0.5">
-                            전국 사용중 대피소 <strong class="text-black font-bold">17,241개소</strong> 기준 · 현재 지도 로드: <strong id="loadedCountText" class="text-black underline">45개 거점</strong>
+                            전국 사용중 대피소 <strong class="text-black font-bold">17,241개소</strong> 기준 · 오프라인 내장: <strong id="loadedCountText" class="text-black underline">전국 데이터 불러오는 중</strong>
                         </p>
                     </div>
                 </div>
@@ -213,7 +211,7 @@
                 <button onclick="switchTab('survivalTab')" id="tabBtn-survivalTab" class="px-4 py-2 rounded-lg font-bold text-xs sm:text-sm bg-white text-black border border-gray-300 hover:border-black whitespace-nowrap transition flex items-center gap-1.5">
                     <i class="fa-solid fa-box-archive"></i>
                     <span>2. 가족 계획 & 비축 역계산</span>
-                    <span id="bookmarkBadgeCount" class="ml-1 px-1.5 py-0.2 text-[11px] rounded bg-gray-200 text-black font-black">0</span>
+                    <span id="bookmarkBadgeCount" class="ml-1 px-1.5 py-0.5 text-[11px] rounded bg-gray-200 text-black font-black">0</span>
                 </button>
                 <button onclick="switchTab('simTab')" id="tabBtn-simTab" class="px-4 py-2 rounded-lg font-bold text-xs sm:text-sm bg-white text-black border border-gray-300 hover:border-black whitespace-nowrap transition flex items-center gap-1.5">
                     <i class="fa-solid fa-battery-half"></i>
@@ -416,7 +414,7 @@
 
                     <div class="px-4 py-2.5 bg-white border-t border-gray-200 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
                         <span>• 마커를 클릭하면 수용인원·지하 여부 확인 및 오프라인 보관함 저장이 가능합니다.</span>
-                        <span class="font-bold text-black">지도 데이터: © OpenStreetMap</span>
+                        <span class="font-bold text-black">오프라인 상대 위치 표시 · 도로 표시는 없음</span>
                     </div>
                 </div>
 
@@ -1403,6 +1401,7 @@
 
         // Global State
         let allShelters = [...INITIAL_SHELTERS];
+        let nationwideDataLoaded = false;
         let filteredShelters = [...INITIAL_SHELTERS];
         let currentRefLat = 37.63602;
         let currentRefLng = 127.21652;
@@ -1460,9 +1459,12 @@
         function updateNetworkStatus() {
             const dot = document.getElementById('offlineStatusDot');
             const txt = document.getElementById('offlineStatusText');
-            if (navigator.onLine) {
+            if (!nationwideDataLoaded) {
+                dot.className = 'w-2 h-2 rounded-full border border-black bg-white';
+                txt.textContent = '전국 데이터 불러오는 중';
+            } else if (navigator.onLine) {
                 dot.className = 'w-2 h-2 rounded-full bg-black';
-                txt.textContent = '오프라인 준비 완료 (로컬 캐시 활성)';
+                txt.textContent = '전국 데이터 내장 완료 · 오프라인 사용 가능';
             } else {
                 dot.className = 'w-2 h-2 rounded-full border border-black bg-white';
                 txt.textContent = '오프라인 모드 작동 중 (나침반·저장데이터 활성)';
@@ -1517,7 +1519,7 @@
             if (!target && filteredShelters.length > 0) {
                 target = filteredShelters[0];
             }
-            if (!target) return;
+            if (!target || target.lat == null || target.lng == null) return;
 
             const distKm = calcDistanceKm(currentRefLat, currentRefLng, target.lat, target.lng);
             const distText = distKm < 1 ? `${Math.round(distKm * 1000)}m` : `${distKm.toFixed(2)}km`;
@@ -1853,8 +1855,10 @@
                 s: bookmarkedShelters.slice(0, 2).map(b => b.name)
             };
             const summaryText = `[곁 비상계획] 1차:${payload.m1 || '미정'} / 2차:${payload.m2 || '미정'} / 대피소:${payload.s.join(',')} / 연락:${payload.c || '미정'} - https://gyet.site`;
-            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(summaryText)}`;
-            document.getElementById('qrCodeImg').src = qrUrl;
+            const qr = qrcode(0, 'M');
+            qr.addData(summaryText);
+            qr.make();
+            document.getElementById('qrCodeImg').src = qr.createDataURL(5, 8);
             document.getElementById('qrPreviewContainer').classList.remove('hidden');
         }
 
@@ -1867,10 +1871,22 @@
                 zoom: 12
             });
 
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19,
-                attribution: '&copy; OpenStreetMap'
-            }).addTo(map);
+            // 오프라인 상대 위치 지도: 외부 타일 없이 격자만 그린다.
+            const OfflineGrid = L.GridLayer.extend({
+                createTile: function () {
+                    const tile = document.createElement('canvas');
+                    tile.width = tile.height = 256;
+                    const ctx = tile.getContext('2d');
+                    ctx.fillStyle = '#f7f7f2'; ctx.fillRect(0, 0, 256, 256);
+                    ctx.strokeStyle = '#ddd8c8'; ctx.lineWidth = 1;
+                    for (let i = 0; i <= 256; i += 64) {
+                        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 256); ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(256, i); ctx.stroke();
+                    }
+                    return tile;
+                }
+            });
+            new OfflineGrid({ maxZoom: 19 }).addTo(map);
 
             markerLayerGroup = L.layerGroup().addTo(map);
 
@@ -1891,6 +1907,28 @@
             return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
         }
 
+        async function loadNationwideShelters() {
+            try {
+                const res = await fetch('data/shelters.json');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const payload = await res.json();
+                const fields = payload.meta.fields;
+                allShelters = payload.shelters.map(row => {
+                    const obj = {};
+                    fields.forEach((f, i) => { obj[f] = row[i]; });
+                    return obj;
+                });
+                nationwideDataLoaded = true;
+                document.getElementById('loadedCountText').textContent =
+                    `${payload.meta.activeTotal.toLocaleString()}개소 전국 내장 (좌표 ${payload.meta.withCoords.toLocaleString()}개소)`;
+                updateNetworkStatus();
+                applyFilters();
+            } catch (e) {
+                document.getElementById('loadedCountText').textContent = '기본 거점만 표시 중 (데이터 로드 실패)';
+                showToast('전국 데이터를 불러오지 못해 기본 거점만 표시합니다. 온라인에서 한 번 새로고침해 주세요.');
+            }
+        }
+
         function applyFilters() {
             const keyword = (document.getElementById('searchInput').value || '').trim().toLowerCase();
             const region = document.getElementById('regionSelect').value;
@@ -1908,9 +1946,13 @@
             });
 
             filteredShelters.forEach(s => {
-                s.distKm = calcDistanceKm(currentRefLat, currentRefLng, s.lat, s.lng);
-                s.bearingDeg = Math.round(calcBearingDeg(currentRefLat, currentRefLng, s.lat, s.lng));
-                s.bearingKor = bearingToKoreanDir(s.bearingDeg);
+                if (s.lat == null || s.lng == null) {
+                    s.distKm = Infinity; s.bearingDeg = null; s.bearingKor = '좌표 없음';
+                } else {
+                    s.distKm = calcDistanceKm(currentRefLat, currentRefLng, s.lat, s.lng);
+                    s.bearingDeg = Math.round(calcBearingDeg(currentRefLat, currentRefLng, s.lat, s.lng));
+                    s.bearingKor = bearingToKoreanDir(s.bearingDeg);
+                }
             });
 
             filteredShelters.sort((a, b) => a.distKm - b.distKm);
@@ -1934,7 +1976,7 @@
                 fillOpacity: 1
             }).addTo(map).bindTooltip('현재 거리·방위 기준점', { direction: 'top' });
 
-            const visibleSlice = filteredShelters.slice(0, 200);
+            const visibleSlice = filteredShelters.filter(s => s.lat != null).slice(0, 200);
             visibleSlice.forEach(s => {
                 const walkMin = Math.max(1, Math.round((s.distKm * 1.25 / 4.0) * 60));
                 const marker = L.circleMarker([s.lat, s.lng], {
@@ -1987,7 +2029,7 @@
             container.innerHTML = topList.map((s, idx) => {
                 const walkMin = Math.max(1, Math.round((s.distKm * 1.25 / 4.0) * 60));
                 const isSaved = bookmarkedShelters.some(b => b.id === s.id);
-                const distLabel = s.distKm < 1 ? `${Math.round(s.distKm * 1000)}m` : `${s.distKm.toFixed(2)}km`;
+                const distLabel = !isFinite(s.distKm) ? '좌표 없음' : (s.distKm < 1 ? `${Math.round(s.distKm * 1000)}m` : `${s.distKm.toFixed(2)}km`);
                 return `
                     <div class="p-4 hover:bg-gray-50 transition cursor-pointer" onclick="focusShelterOnMap('${s.id}')">
                         <div class="flex items-start justify-between gap-2">
@@ -2023,7 +2065,7 @@
 
         function focusShelterOnMap(shelterId) {
             const target = allShelters.find(s => s.id === shelterId);
-            if (!target || !map) return;
+            if (!target || !map || target.lat == null) { if (target) showToast('이 대피소는 공공데이터에 좌표가 없어 지도에 표시할 수 없습니다. 주소를 확인해 주세요.'); return; }
             lockedCompassShelterId = shelterId;
             updateCompassUI();
             map.setView([target.lat, target.lng], 16);
@@ -2240,14 +2282,14 @@
                         <span class="px-2 py-0.5 rounded bg-black text-white text-[10px] font-black">지정 #${idx + 1} · ${escapeHtml(s.floor || '지하')}</span>
                         <h4 class="text-sm font-black text-black mt-1">${escapeHtml(s.name)}</h4>
                         <p class="text-xs text-gray-600 mt-0.5">${escapeHtml(s.roadAddr || s.jibunAddr)}</p>
-                        <p class="text-[11px] text-gray-500 mt-1">수용인원: ${Number(s.capacity || 0).toLocaleString()}명 · 좌표: ${s.lat.toFixed(4)}, ${s.lng.toFixed(4)}</p>
+                        <p class="text-[11px] text-gray-500 mt-1">수용인원: ${Number(s.capacity || 0).toLocaleString()}명 · 좌표: ${s.lat != null ? s.lat.toFixed(4) + ', ' + s.lng.toFixed(4) : '좌표 없음'}</p>
                     </div>
                     <button onclick="removeBookmark('${s.id}')" class="text-xs font-bold text-gray-500 hover:text-black">삭제</button>
                 </div>
             `).join('');
 
             printArea.innerHTML = bookmarkedShelters.map((s, idx) => `
-                <div>• <strong>[지정 ${idx + 1}순위] ${escapeHtml(s.name)} (${escapeHtml(s.floor)})</strong> — 주소: ${escapeHtml(s.roadAddr || s.jibunAddr)} (수용 ${Number(s.capacity || 0).toLocaleString()}명 / 좌표: ${s.lat.toFixed(4)}, ${s.lng.toFixed(4)})</div>
+                <div>• <strong>[지정 ${idx + 1}순위] ${escapeHtml(s.name)} (${escapeHtml(s.floor)})</strong> — 주소: ${escapeHtml(s.roadAddr || s.jibunAddr)} (수용 ${Number(s.capacity || 0).toLocaleString()}명 / 좌표: ${s.lat != null ? s.lat.toFixed(4) + ', ' + s.lng.toFixed(4) : '좌표 없음'})</div>
             `).join('');
         }
 
@@ -2579,6 +2621,7 @@
             initFamilyPlanInputs();
             initStockInputs();
             initMap();
+            loadNationwideShelters();
             updateBookmarkUI();
             updateSurvivalCalculator();
             renderChecklist();
@@ -2588,7 +2631,7 @@
             checkHashForPrivacy();
 
             if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('/sw.js').catch(() => {});
+                navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(updateNetworkStatus).catch(() => {});
             }
         };
     </script>
