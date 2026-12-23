@@ -133,6 +133,61 @@
         .print-only {
             display: none;
         }
+
+        /* ===== 곁 디자인 레이어 (2026-12-23) ===== */
+        :root{--ink:#14212b;--teal:#0e7c6b;--teal-dark:#0b6b58;--amber:#ffb020;--cream:#f6f4ee;--line:#e3ddcc;--muted:#687782}
+        body{background:var(--cream);color:var(--ink)}
+        .bg-black{background-color:var(--ink)}
+        .hover\:bg-gray-800:hover{background-color:#1e3444}
+        .border-black{border-color:var(--line)}
+        .border-gray-300{border-color:var(--line)}
+        .border-gray-200{border-color:#e9e4d4}
+        .border-gray-400{border-color:#cfc8b2}
+        .border-2{border-width:1px}
+        .bg-gray-50{background-color:#fbfaf5}
+        .bg-gray-100{background-color:#eef3f1}
+        .rounded-xl{border-radius:20px}
+        .rounded-lg{border-radius:14px}
+        main section .bg-white, main .bg-gray-50{box-shadow:0 1px 2px rgba(20,33,43,.04),0 10px 28px rgba(20,33,43,.05)}
+        input,select,textarea{border-radius:14px}
+        input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+        button{cursor:pointer}
+        :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+        .gyet-topbar{background:var(--ink)}
+        .gyet-date{background:#ffcf5c;color:var(--ink);font-weight:800;border-radius:999px;padding:2px 10px}
+        header.no-print{background:rgba(246,244,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+        .gyet-logo{width:52px;height:52px;border-radius:15px;flex-shrink:0}
+        .gyet-title{font-size:27px;font-weight:900;letter-spacing:-.5px;line-height:1.1}
+        .gyet-badge{display:inline-flex;align-items:center;gap:7px;background:#e2f2ec;color:var(--teal-dark);font-weight:800;font-size:12px;border-radius:999px;padding:6px 12px;white-space:nowrap}
+        .gyet-dot{width:8px;height:8px;border-radius:50%;background:#0e9f7a;flex-shrink:0}
+        .gyet-dot.off{background:#fff;border:2px solid #b8b09a}
+        .gyet-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:13.5px;color:var(--ink);white-space:nowrap;transition:background .15s}
+        .gyet-btn:hover{background:#fbfaf5}
+        .gyet-btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+        .gyet-btn.primary:hover{background:#1e3444}
+        .gyet-tab{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border-radius:999px;padding:11px 18px;font-weight:800;font-size:14px;background:#fff;color:#5b6b76;border:1px solid var(--line);transition:background .15s,color .15s}
+        .gyet-tab:hover{color:var(--ink)}
+        .gyet-tab.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+        .gyet-hero{background:linear-gradient(135deg,#17384a,#0e7c6b);color:#fff;border:none;border-radius:24px;box-shadow:0 18px 40px rgba(14,124,107,.25)}
+        .gyet-hero .text-black{color:#fff}
+        .gyet-hero .text-gray-600,.gyet-hero .text-gray-500{color:#cfe6df}
+        .gyet-hero .bg-black{background:#ffcf5c;color:var(--ink)}
+        .gyet-hero .bg-gray-100{background:rgba(255,255,255,.16);color:#fff}
+        .gyet-hero .border-black{border-color:rgba(255,255,255,.35)}
+        .gyet-hero .border-gray-100{border-color:rgba(255,255,255,.22)}
+        .gyet-hero .rounded-full.border-2{background:rgba(255,255,255,.12)}
+        .gyet-hero #compassDirectionBadge{color:#ffcf5c;font-size:15px}
+        .gyet-hero button{border-radius:999px}
+        .gyet-gps-btn{background:var(--amber)!important;color:var(--ink)!important;font-weight:900}
+        .gyet-gps-btn:hover{background:#ffbe45!important}
+        #filteredCountBadge{background:var(--teal)}
+        #shelterListContainer .bg-black{background:var(--teal)}
+        #shelterListContainer>div:hover{background:#fbfaf5}
+        #shelterMap{background:#fbfaf5}
+        .leaflet-popup-content-wrapper{border:1px solid var(--line)!important;border-radius:16px!important}
+        .leaflet-popup-tip{background:#fff!important}
+        @media print{.bg-black{background:#000}.border-black{border-color:#000}}
+
     </style>
 </head>
 <body class="min-h-screen bg-white text-black">
@@ -140,10 +195,10 @@
     <!-- =========================================================
          TOP OFFICIAL NOTICE & DATA DATE BAR (신뢰성 및 기준일)
          ========================================================= -->
-    <div class="no-print bg-black text-white text-xs py-2 px-4 border-b border-gray-800">
+    <div class="no-print gyet-topbar text-white text-xs py-2 px-4">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
             <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-1.5 py-0.5 bg-white text-black font-black rounded text-[10px]">데이터 기준일: 2026-11-01</span>
+                <span class="gyet-date">데이터 기준일: 2026-11-01</span>
                 <span class="text-gray-200">행정안전부 공공데이터 기반 참고용 정보입니다. 실제 개방 여부는 현장 지자체 통제에 따라 달라질 수 있습니다.</span>
             </div>
             <div class="flex items-center gap-3 shrink-0 font-bold flex-wrap">
@@ -163,39 +218,36 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <!-- Title & Badge -->
                 <div class="flex items-start sm:items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-black text-white flex items-center justify-center shrink-0 font-black text-lg">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
+                    <img src="icon.png" alt="곁 로고" class="gyet-logo" />
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <h1 class="text-lg sm:text-xl font-black tracking-tight text-black">곁 (gyet) · 대한민국 민방위 대피소 & 비상생존 포털</h1>
-                            <span class="px-2 py-0.5 text-xs font-extrabold bg-black text-white rounded whitespace-nowrap">V2.0</span>
+                            <h1 class="gyet-title">곁</h1>
                             <!-- 오프라인 준비 완료 상태 표시 배지 -->
-                            <span id="offlineStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-extrabold bg-gray-100 text-black border border-black rounded-full whitespace-nowrap">
-                                <span id="offlineStatusDot" class="w-2 h-2 rounded-full bg-black"></span>
+                            <span id="offlineStatusBadge" class="gyet-badge">
+                                <span id="offlineStatusDot" class="gyet-dot"></span>
                                 <span id="offlineStatusText">전국 데이터 불러오는 중</span>
                             </span>
                         </div>
                         <p class="text-xs sm:text-sm text-gray-600 mt-0.5">
-                            전국 사용중 대피소 <strong class="text-black font-bold">17,241개소</strong> 기준 · 오프라인 내장: <strong id="loadedCountText" class="text-black underline">전국 데이터 불러오는 중</strong>
+                            대한민국 민방위 대피소 · 비상생존 포털 · <strong id="loadedCountText" class="text-black">전국 데이터 불러오는 중</strong>
                         </p>
                     </div>
                 </div>
 
                 <!-- Right Actions: CSV Upload, Backup & Print -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <label for="csvFileInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-black hover:bg-gray-800 text-white font-bold text-xs sm:text-sm transition whitespace-nowrap">
+                    <label for="csvFileInput" class="gyet-btn cursor-pointer">
                         <i class="fa-solid fa-file-csv"></i>
-                        <span>대피시설.csv 연동</span>
+                        <span>CSV 업데이트</span>
                     </label>
                     <input id="csvFileInput" type="file" accept=".csv" class="hidden" onchange="handleCsvFileUpload(event)" />
 
-                    <button onclick="toggleModal('backupModal')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-black border border-black font-extrabold text-xs sm:text-sm transition whitespace-nowrap">
+                    <button onclick="toggleModal('backupModal')" class="gyet-btn">
                         <i class="fa-solid fa-qrcode"></i>
                         <span>백업·가족공유</span>
                     </button>
 
-                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-gray-100 text-black border-2 border-black font-extrabold text-xs sm:text-sm transition whitespace-nowrap">
+                    <button onclick="window.print()" class="gyet-btn primary">
                         <i class="fa-solid fa-print"></i>
                         <span>A4 비상시트 인쇄</span>
                     </button>
@@ -203,27 +255,27 @@
             </div>
 
             <!-- 5 Main Navigation Tabs -->
-            <nav class="flex items-center gap-2 overflow-x-auto custom-scroll pt-4 pb-1 mt-3 border-t border-gray-200">
-                <button onclick="switchTab('mapTab')" id="tabBtn-mapTab" class="px-4 py-2 rounded-lg font-extrabold text-xs sm:text-sm bg-black text-white border-2 border-black whitespace-nowrap transition flex items-center gap-1.5">
+            <nav class="flex items-center gap-2 overflow-x-auto custom-scroll pt-4 pb-1">
+                <button onclick="switchTab('mapTab')" id="tabBtn-mapTab" class="gyet-tab on">
                     <i class="fa-solid fa-compass"></i>
-                    <span>1. 대피소 지도 & 나침반</span>
+                    <span>대피소 찾기</span>
                 </button>
-                <button onclick="switchTab('survivalTab')" id="tabBtn-survivalTab" class="px-4 py-2 rounded-lg font-bold text-xs sm:text-sm bg-white text-black border border-gray-300 hover:border-black whitespace-nowrap transition flex items-center gap-1.5">
+                <button onclick="switchTab('survivalTab')" id="tabBtn-survivalTab" class="gyet-tab">
                     <i class="fa-solid fa-box-archive"></i>
-                    <span>2. 가족 계획 & 비축 역계산</span>
+                    <span>가족 계획</span>
                     <span id="bookmarkBadgeCount" class="ml-1 px-1.5 py-0.5 text-[11px] rounded bg-gray-200 text-black font-black">0</span>
                 </button>
-                <button onclick="switchTab('simTab')" id="tabBtn-simTab" class="px-4 py-2 rounded-lg font-bold text-xs sm:text-sm bg-white text-black border border-gray-300 hover:border-black whitespace-nowrap transition flex items-center gap-1.5">
+                <button onclick="switchTab('simTab')" id="tabBtn-simTab" class="gyet-tab">
                     <i class="fa-solid fa-battery-half"></i>
-                    <span>3. 기후·반려동물·전력 관리</span>
+                    <span>생활 시뮬레이션</span>
                 </button>
-                <button onclick="switchTab('nuclearTab')" id="tabBtn-nuclearTab" class="px-4 py-2 rounded-lg font-bold text-xs sm:text-sm bg-white text-black border border-gray-300 hover:border-black whitespace-nowrap transition flex items-center gap-1.5">
+                <button onclick="switchTab('nuclearTab')" id="tabBtn-nuclearTab" class="gyet-tab">
                     <i class="fa-solid fa-kit-medical"></i>
-                    <span>4. 전방위 재난 & 응급 가이드</span>
+                    <span>재난 가이드</span>
                 </button>
-                <button onclick="switchTab('statsTab')" id="tabBtn-statsTab" class="px-4 py-2 rounded-lg font-bold text-xs sm:text-sm bg-white text-black border border-gray-300 hover:border-black whitespace-nowrap transition flex items-center gap-1.5">
+                <button onclick="switchTab('statsTab')" id="tabBtn-statsTab" class="gyet-tab">
                     <i class="fa-solid fa-chart-simple"></i>
-                    <span>5. CSV 데이터 현황 (18,845건)</span>
+                    <span>데이터 현황</span>
                 </button>
             </nav>
         </div>
@@ -250,7 +302,7 @@
              ===================================================== -->
         <div class="bg-gray-50 border-2 border-black rounded-xl p-4">
             <div class="flex items-center justify-between mb-2.5 flex-wrap gap-2">
-                <span class="text-xs font-black uppercase tracking-wider px-2 py-0.5 bg-black text-white rounded">평시 3분 생존 준비 순서</span>
+                <span class="text-xs font-black tracking-wider px-2.5 py-1 bg-black text-white rounded-full">평시 3분 생존 준비 순서</span>
                 <span class="text-xs text-gray-600 font-bold">인터넷·전기가 끊기기 전에 아래 3단계를 완료해 두세요</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -284,7 +336,7 @@
         <section id="mapTab" class="space-y-5">
 
             <!-- NEW FEATURE 1: 오프라인 나침반식 대피소 유도 위젯 -->
-            <div class="bg-white border-2 border-black rounded-xl p-4 sm:p-5">
+            <div class="gyet-hero p-5 sm:p-6">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div class="flex items-center gap-4">
                         <!-- Compass Dial -->
@@ -301,11 +353,11 @@
                         <!-- Target Shelter Info -->
                         <div class="space-y-1">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span class="px-2 py-0.5 bg-black text-white text-[10px] font-black rounded">오프라인 방위각 유도</span>
+                                <span class="px-2.5 py-0.5 bg-black text-[11px] font-black rounded-full">가장 가까운 대피소</span>
                                 <span id="compassSensorBadge" class="text-[11px] font-bold text-gray-600">GPS 좌표 기반 직선 방위</span>
                             </div>
-                            <h3 class="text-sm sm:text-base font-black text-black">
-                                가장 가까운 대피소: <span id="compassTargetName" class="underline">계산 중...</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-black" style="letter-spacing:-.5px">
+                                <span id="compassTargetName">계산 중...</span>
                             </h3>
                             <div class="flex items-center gap-3 flex-wrap text-xs sm:text-sm">
                                 <span class="font-black text-black bg-gray-100 border border-black px-2.5 py-0.5 rounded" id="compassDirectionBadge">북쪽 (0°) · 0m</span>
@@ -326,7 +378,7 @@
                     </div>
                 </div>
                 <p class="text-[11px] text-gray-500 mt-2.5 pt-2 border-t border-gray-100">
-                    • <strong>무통신·연기·야간 시야 불량 대비:</strong> 인터넷이 끊겨 지도 타일이 보이지 않아도 위도·경도 좌표만으로 대피소 방향과 남은 거리를 가리킵니다. 아래 목록에서 원하는 대피소의 <strong>[나침반 고정]</strong>을 누르면 해당 대피소로 목표가 변경됩니다.
+                    • <strong>무통신·연기·야간 시야 불량 대비:</strong> 인터넷이 끊겨도 좌표만으로 대피소 방향과 남은 거리를 가리킵니다. 아래 목록에서 원하는 대피소의 <strong>[나침반 고정]</strong>을 누르면 해당 대피소로 목표가 변경됩니다.
                 </p>
             </div>
 
@@ -384,7 +436,7 @@
 
                     <!-- GPS Button -->
                     <div class="md:col-span-2">
-                        <button onclick="findMyLocation()" class="w-full px-3 py-2.5 rounded-lg bg-black hover:bg-gray-800 text-white font-bold text-xs sm:text-sm transition whitespace-nowrap flex items-center justify-center gap-1.5">
+                        <button onclick="findMyLocation()" class="gyet-gps-btn w-full px-3 py-2.5 rounded-lg font-bold text-xs sm:text-sm transition whitespace-nowrap flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-location-crosshairs"></i>
                             <span>GPS 위치 찾기</span>
                         </button>
@@ -1460,13 +1512,13 @@
             const dot = document.getElementById('offlineStatusDot');
             const txt = document.getElementById('offlineStatusText');
             if (!nationwideDataLoaded) {
-                dot.className = 'w-2 h-2 rounded-full border border-black bg-white';
+                dot.className = 'gyet-dot off';
                 txt.textContent = '전국 데이터 불러오는 중';
             } else if (navigator.onLine) {
-                dot.className = 'w-2 h-2 rounded-full bg-black';
+                dot.className = 'gyet-dot';
                 txt.textContent = '전국 데이터 내장 완료 · 오프라인 사용 가능';
             } else {
-                dot.className = 'w-2 h-2 rounded-full border border-black bg-white';
+                dot.className = 'gyet-dot off';
                 txt.textContent = '오프라인 모드 작동 중 (나침반·저장데이터 활성)';
             }
         }
@@ -1877,8 +1929,8 @@
                     const tile = document.createElement('canvas');
                     tile.width = tile.height = 256;
                     const ctx = tile.getContext('2d');
-                    ctx.fillStyle = '#f7f7f2'; ctx.fillRect(0, 0, 256, 256);
-                    ctx.strokeStyle = '#ddd8c8'; ctx.lineWidth = 1;
+                    ctx.fillStyle = '#fbfaf5'; ctx.fillRect(0, 0, 256, 256);
+                    ctx.strokeStyle = '#e7e2d2'; ctx.lineWidth = 1;
                     for (let i = 0; i <= 256; i += 64) {
                         ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 256); ctx.stroke();
                         ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(256, i); ctx.stroke();
@@ -2588,9 +2640,9 @@
                 const btn = document.getElementById(`tabBtn-${id}`);
                 if (!btn) return;
                 if (id === tabId) {
-                    btn.className = "px-4 py-2 rounded-lg font-extrabold text-xs sm:text-sm bg-black text-white border-2 border-black whitespace-nowrap transition flex items-center gap-1.5";
+                    btn.className = "gyet-tab on";
                 } else {
-                    btn.className = "px-4 py-2 rounded-lg font-bold text-xs sm:text-sm bg-white text-black border border-gray-300 hover:border-black whitespace-nowrap transition flex items-center gap-1.5";
+                    btn.className = "gyet-tab";
                 }
             });
 

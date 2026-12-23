@@ -1,6 +1,6 @@
 // 곁 오프라인 1원칙: 앱 껍데기와 전국 대피소 데이터를 통째로 캐시한다.
 // 새 버전을 배포할 때는 CACHE_VERSION을 올릴 것.
-const CACHE_VERSION = 'gyet-v3.1-offline-20261223';
+const CACHE_VERSION = 'gyet-v3.2-ui-20261223';
 const PRECACHE = [
   './',
   'index.html',
